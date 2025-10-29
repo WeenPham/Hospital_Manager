@@ -1,0 +1,61 @@
+<odoo>
+    <record id="view_medical_record_list" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.record.list</field>
+        <field name="model">hospital.manager.medical.record</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="record_code"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="disease_id"/>
+                <field name="diagnosis_date"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_medical_record_form" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.record.form</field>
+        <field name="model">hospital.manager.medical.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="record_code"/>
+                        <field name="patient_id"/>
+                        <field name="doctor_id"/>
+                        <field name="disease_id"/>
+                        <field name="diagnosis_date"/>
+                    </group>
+                    <group>
+                        <field name="symptoms"/>
+                        <field name="notes"/>
+                    </group>
+                    <notebook>
+                        <page string="Đơn thuốc">
+                            <field name="prescription_ids">
+                                <list>
+                                    <field name="prescription_code"/>
+                                    <field name="medicine_id"/>
+                                    <field name="quantity"/>
+                                    <field name="dosage"/>
+                                    <field name="duration"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_medical_record_search" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.record.search</field>
+        <field name="model">hospital.manager.medical.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="record_code"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="disease_id"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

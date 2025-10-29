@@ -1,0 +1,711 @@
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Departments -->
+        <record id="department_noi" model="hospital.manager.department">
+            <field name="name">Khoa Nội tổng hợp</field>
+            <field name="description">Chuyên điều trị các bệnh nội khoa, bệnh lý tim mạch, hô hấp, tiêu hóa</field>
+            <field name="location">Tầng 2 - Tòa A</field>
+        </record>
+        
+        <record id="department_ngoai" model="hospital.manager.department">
+            <field name="name">Khoa Ngoại tổng hợp</field>
+            <field name="description">Chuyên điều trị các bệnh ngoại khoa, phẫu thuật</field>
+            <field name="location">Tầng 3 - Tòa A</field>
+        </record>
+        
+        <record id="department_nhi" model="hospital.manager.department">
+            <field name="name">Khoa Nhi</field>
+            <field name="description">Chuyên điều trị bệnh nhi, trẻ em</field>
+            <field name="location">Tầng 1 - Tòa B</field>
+        </record>
+        
+        <record id="department_phcn" model="hospital.manager.department">
+            <field name="name">Khoa Vật lý trị liệu &amp; PHCN</field>
+            <field name="description">Chuyên phục hồi chức năng, vật lý trị liệu</field>
+            <field name="location">Tầng 1 - Tòa C</field>
+        </record>
+
+        <!-- Demo Doctors - 2 doctors per department (1 head + 1 regular) -->
+        <!-- Khoa Nội: 2 bác sĩ -->
+        <record id="doctor_noi_1" model="hospital.manager.doctor">
+            <field name="doctor_code">BS001</field>
+            <field name="name">Nguyễn Văn An</field>
+            <field name="specialty">Nội tổng quát</field>
+            <field name="phone">0912345678</field>
+            <field name="email">nguyenvanan@hospital.com</field>
+            <field name="department" ref="department_noi"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="doctor_noi_2" model="hospital.manager.doctor">
+            <field name="doctor_code">BS002</field>
+            <field name="name">Trần Thị Bình</field>
+            <field name="specialty">Tim mạch</field>
+            <field name="phone">0987654321</field>
+            <field name="email">tranthibinh@hospital.com</field>
+            <field name="department" ref="department_noi"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Khoa Ngoại: 2 bác sĩ -->
+        <record id="doctor_ngoai_1" model="hospital.manager.doctor">
+            <field name="doctor_code">BS003</field>
+            <field name="name">Lê Văn Cường</field>
+            <field name="specialty">Ngoại tổng quát</field>
+            <field name="phone">0901234567</field>
+            <field name="email">levancuong@hospital.com</field>
+            <field name="department" ref="department_ngoai"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="doctor_ngoai_2" model="hospital.manager.doctor">
+            <field name="doctor_code">BS004</field>
+            <field name="name">Phạm Thị Dung</field>
+            <field name="specialty">Phẫu thuật</field>
+            <field name="phone">0911222333</field>
+            <field name="email">phamthidung@hospital.com</field>
+            <field name="department" ref="department_ngoai"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Khoa Nhi: 2 bác sĩ -->
+        <record id="doctor_nhi_1" model="hospital.manager.doctor">
+            <field name="doctor_code">BS005</field>
+            <field name="name">Hoàng Văn Em</field>
+            <field name="specialty">Nhi tổng quát</field>
+            <field name="phone">0922333444</field>
+            <field name="email">hoangvanem@hospital.com</field>
+            <field name="department" ref="department_nhi"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="doctor_nhi_2" model="hospital.manager.doctor">
+            <field name="doctor_code">BS006</field>
+            <field name="name">Nguyễn Thị Phương</field>
+            <field name="specialty">Nhi hô hấp</field>
+            <field name="phone">0933444555</field>
+            <field name="email">nguyenthiphuong@hospital.com</field>
+            <field name="department" ref="department_nhi"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Khoa PHCN: 2 bác sĩ -->
+        <record id="doctor_phcn_1" model="hospital.manager.doctor">
+            <field name="doctor_code">BS007</field>
+            <field name="name">Trần Văn Hùng</field>
+            <field name="specialty">Vật lý trị liệu</field>
+            <field name="phone">0944555666</field>
+            <field name="email">tranvanhung@hospital.com</field>
+            <field name="department" ref="department_phcn"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="doctor_phcn_2" model="hospital.manager.doctor">
+            <field name="doctor_code">BS008</field>
+            <field name="name">Lê Thị Mai</field>
+            <field name="specialty">Phục hồi chức năng</field>
+            <field name="phone">0955666777</field>
+            <field name="email">lethimai@hospital.com</field>
+            <field name="department" ref="department_phcn"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Update Department Head Doctors (Bác sĩ đầu tiên của mỗi khoa là trưởng khoa) -->
+        <record id="department_noi" model="hospital.manager.department">
+            <field name="head_doctor_id" ref="doctor_noi_1"/>
+        </record>
+        
+        <record id="department_ngoai" model="hospital.manager.department">
+            <field name="head_doctor_id" ref="doctor_ngoai_1"/>
+        </record>
+        
+        <record id="department_nhi" model="hospital.manager.department">
+            <field name="head_doctor_id" ref="doctor_nhi_1"/>
+        </record>
+        
+        <record id="department_phcn" model="hospital.manager.department">
+            <field name="head_doctor_id" ref="doctor_phcn_1"/>
+        </record>
+
+        <!-- Demo Patients - 8 patients (1 patient per doctor) -->
+        <record id="patient_1" model="hospital.manager.patient">
+            <field name="patient_code">BN001</field>
+            <field name="name">Vũ Văn Nam</field>
+            <field name="dob">1985-03-15</field>
+            <field name="gender">male</field>
+            <field name="phone">0901234567</field>
+            <field name="address">123 Đường ABC, Quận 1, TP.HCM</field>
+            <field name="medical_history">Tiền sử cao huyết áp, tiểu đường</field>
+            <field name="doctor_id" ref="doctor_noi_1"/>
+        </record>
+        
+        <record id="patient_2" model="hospital.manager.patient">
+            <field name="patient_code">BN002</field>
+            <field name="name">Nguyễn Thị Lan</field>
+            <field name="dob">1978-07-22</field>
+            <field name="gender">female</field>
+            <field name="phone">0911222333</field>
+            <field name="address">456 Đường XYZ, Quận 3, TP.HCM</field>
+            <field name="medical_history">Tiền sử bệnh tim mạch</field>
+            <field name="doctor_id" ref="doctor_noi_2"/>
+        </record>
+        
+        <record id="patient_3" model="hospital.manager.patient">
+            <field name="patient_code">BN003</field>
+            <field name="name">Trần Văn Minh</field>
+            <field name="dob">1992-11-08</field>
+            <field name="gender">male</field>
+            <field name="phone">0988888888</field>
+            <field name="address">789 Đường DEF, Quận 5, TP.HCM</field>
+            <field name="medical_history">Tiền sử viêm ruột thừa</field>
+            <field name="doctor_id" ref="doctor_ngoai_1"/>
+        </record>
+        
+        <record id="patient_4" model="hospital.manager.patient">
+            <field name="patient_code">BN004</field>
+            <field name="name">Lê Thị Hoa</field>
+            <field name="dob">1980-12-03</field>
+            <field name="gender">female</field>
+            <field name="phone">0977777777</field>
+            <field name="address">321 Đường GHI, Quận 7, TP.HCM</field>
+            <field name="medical_history">Tiền sử sỏi thận</field>
+            <field name="doctor_id" ref="doctor_ngoai_2"/>
+        </record>
+        
+        <record id="patient_5" model="hospital.manager.patient">
+            <field name="patient_code">BN005</field>
+            <field name="name">Phạm Văn Tuấn</field>
+            <field name="dob">2018-05-20</field>
+            <field name="gender">male</field>
+            <field name="phone">0966666666</field>
+            <field name="address">654 Đường JKL, Quận 10, TP.HCM</field>
+            <field name="medical_history">Tiền sử viêm phế quản</field>
+            <field name="doctor_id" ref="doctor_nhi_1"/>
+        </record>
+        
+        <record id="patient_6" model="hospital.manager.patient">
+            <field name="patient_code">BN006</field>
+            <field name="name">Hoàng Thị Nga</field>
+            <field name="dob">2016-09-12</field>
+            <field name="gender">female</field>
+            <field name="phone">0955555555</field>
+            <field name="address">987 Đường MNO, Quận 11, TP.HCM</field>
+            <field name="medical_history">Tiền sử hen suyễn</field>
+            <field name="doctor_id" ref="doctor_nhi_2"/>
+        </record>
+        
+        <record id="patient_7" model="hospital.manager.patient">
+            <field name="patient_code">BN007</field>
+            <field name="name">Đỗ Văn Sơn</field>
+            <field name="dob">1975-04-18</field>
+            <field name="gender">male</field>
+            <field name="phone">0944444444</field>
+            <field name="address">147 Đường PQR, Quận 2, TP.HCM</field>
+            <field name="medical_history">Tiền sử đau lưng, thoái hóa cột sống</field>
+            <field name="doctor_id" ref="doctor_phcn_1"/>
+        </record>
+        
+        <record id="patient_8" model="hospital.manager.patient">
+            <field name="patient_code">BN008</field>
+            <field name="name">Võ Thị Thảo</field>
+            <field name="dob">1982-08-25</field>
+            <field name="gender">female</field>
+            <field name="phone">0933333333</field>
+            <field name="address">258 Đường STU, Quận 4, TP.HCM</field>
+            <field name="medical_history">Tiền sử tai nạn giao thông, gãy xương</field>
+            <field name="doctor_id" ref="doctor_phcn_2"/>
+        </record>
+
+        <!-- Demo Medicine -->
+        <record id="medicine_1" model="hospital.manager.medicine">
+            <field name="medicine_code">TH001</field>
+            <field name="name">Paracetamol 500mg</field>
+            <field name="category">Hạ sốt, giảm đau</field>
+            <field name="unit">viên</field>
+            <field name="price">2000.0</field>
+            <field name="description">Thuốc hạ sốt, giảm đau thông dụng</field>
+            <field name="active_ingredient">Paracetamol</field>
+            <field name="in_stock">1000</field>
+        </record>
+        
+        <record id="medicine_2" model="hospital.manager.medicine">
+            <field name="medicine_code">TH002</field>
+            <field name="name">Amoxicillin 500mg</field>
+            <field name="category">Kháng sinh</field>
+            <field name="unit">viên</field>
+            <field name="price">3000.0</field>
+            <field name="description">Kháng sinh điều trị nhiễm khuẩn</field>
+            <field name="active_ingredient">Amoxicillin</field>
+            <field name="in_stock">500</field>
+        </record>
+        
+        <record id="medicine_3" model="hospital.manager.medicine">
+            <field name="medicine_code">TH003</field>
+            <field name="name">Ibuprofen 400mg</field>
+            <field name="category">Chống viêm, giảm đau</field>
+            <field name="unit">viên</field>
+            <field name="price">2500.0</field>
+            <field name="description">Thuốc chống viêm, giảm đau</field>
+            <field name="active_ingredient">Ibuprofen</field>
+            <field name="in_stock">800</field>
+        </record>
+        
+        <record id="medicine_4" model="hospital.manager.medicine">
+            <field name="medicine_code">TH004</field>
+            <field name="name">Omeprazole 20mg</field>
+            <field name="category">Điều trị dạ dày</field>
+            <field name="unit">viên</field>
+            <field name="price">5000.0</field>
+            <field name="description">Thuốc điều trị viêm loét dạ dày</field>
+            <field name="active_ingredient">Omeprazole</field>
+            <field name="in_stock">300</field>
+        </record>
+        
+        <record id="medicine_5" model="hospital.manager.medicine">
+            <field name="medicine_code">TH005</field>
+            <field name="name">Salbutamol 100mcg</field>
+            <field name="category">Điều trị hen suyễn</field>
+            <field name="unit">lọ</field>
+            <field name="price">15000.0</field>
+            <field name="description">Thuốc xịt điều trị hen suyễn</field>
+            <field name="active_ingredient">Salbutamol</field>
+            <field name="in_stock">200</field>
+        </record>
+
+        <!-- Demo Disease -->
+        <record id="disease_cum" model="hospital.manager.disease">
+            <field name="name">Cúm mùa</field>
+            <field name="description">Bệnh do virus cúm gây ra, thường xuất hiện theo mùa</field>
+            <field name="symptoms">Sốt cao, đau đầu, đau cơ, ho, sổ mũi, mệt mỏi</field>
+            <field name="treatment_guidelines">Nghỉ ngơi, uống nhiều nước, dùng thuốc hạ sốt, theo dõi biến chứng</field>
+        </record>
+        
+        <record id="disease_viemphoi" model="hospital.manager.disease">
+            <field name="name">Viêm phổi</field>
+            <field name="description">Nhiễm trùng phổi do vi khuẩn, virus hoặc nấm</field>
+            <field name="symptoms">Sốt cao, ho có đờm, khó thở, đau ngực, mệt mỏi</field>
+            <field name="treatment_guidelines">Kháng sinh, nghỉ ngơi, theo dõi oxy máu, có thể cần nhập viện</field>
+        </record>
+        
+        <record id="disease_viemdaday" model="hospital.manager.disease">
+            <field name="name">Viêm dạ dày</field>
+            <field name="description">Viêm niêm mạc dạ dày do nhiều nguyên nhân</field>
+            <field name="symptoms">Đau bụng vùng thượng vị, ợ chua, buồn nôn, chán ăn</field>
+            <field name="treatment_guidelines">Thuốc ức chế acid, thuốc bảo vệ niêm mạc, chế độ ăn kiêng</field>
+        </record>
+        
+        <record id="disease_hensuyen" model="hospital.manager.disease">
+            <field name="name">Hen suyễn</field>
+            <field name="description">Bệnh viêm đường hô hấp mạn tính</field>
+            <field name="symptoms">Khó thở, thở khò khè, ho về đêm, tức ngực</field>
+            <field name="treatment_guidelines">Thuốc giãn phế quản, thuốc chống viêm, tránh yếu tố kích thích</field>
+        </record>
+        
+        <record id="disease_thoaihoa" model="hospital.manager.disease">
+            <field name="name">Thoái hóa cột sống</field>
+            <field name="description">Bệnh lý thoái hóa sụn khớp và đĩa đệm cột sống</field>
+            <field name="symptoms">Đau lưng, đau cổ, tê bì chân tay, hạn chế vận động</field>
+            <field name="treatment_guidelines">Vật lý trị liệu, thuốc giảm đau, tập luyện, có thể cần phẫu thuật</field>
+        </record>
+
+        <!-- Demo Medical Records - 8 records (1 per patient) -->
+        <record id="medical_record_1" model="hospital.manager.medical.record">
+            <field name="record_code">HS001</field>
+            <field name="patient_id" ref="patient_1"/>
+            <field name="doctor_id" ref="doctor_noi_1"/>
+            <field name="disease_id" ref="disease_cum"/>
+            <field name="diagnosis_date">2025-07-25</field>
+            <field name="symptoms">Sốt 38.5°C, đau đầu, ho nhẹ, mệt mỏi</field>
+            <field name="notes">Bệnh nhân có tiền sử cao huyết áp, cần theo dõi huyết áp thường xuyên</field>
+        </record>
+        
+        <record id="medical_record_2" model="hospital.manager.medical.record">
+            <field name="record_code">HS002</field>
+            <field name="patient_id" ref="patient_2"/>
+            <field name="doctor_id" ref="doctor_noi_2"/>
+            <field name="disease_id" ref="disease_viemphoi"/>
+            <field name="diagnosis_date">2025-07-24</field>
+            <field name="symptoms">Sốt cao 39.2°C, ho có đờm vàng, khó thở, đau ngực</field>
+            <field name="notes">Đã chụp X-quang phổi, có tổn thương thâm nhiễm phổi phải</field>
+        </record>
+        
+        <record id="medical_record_3" model="hospital.manager.medical.record">
+            <field name="record_code">HS003</field>
+            <field name="patient_id" ref="patient_3"/>
+            <field name="doctor_id" ref="doctor_ngoai_1"/>
+            <field name="disease_id" ref="disease_viemdaday"/>
+            <field name="diagnosis_date">2025-07-23</field>
+            <field name="symptoms">Đau bụng vùng thượng vị, ợ chua, buồn nôn sau ăn</field>
+            <field name="notes">Đã nội soi dạ dày, có viêm niêm mạc dạ dày nhẹ</field>
+        </record>
+        
+        <record id="medical_record_4" model="hospital.manager.medical.record">
+            <field name="record_code">HS004</field>
+            <field name="patient_id" ref="patient_4"/>
+            <field name="doctor_id" ref="doctor_ngoai_2"/>
+            <field name="disease_id" ref="disease_thoaihoa"/>
+            <field name="diagnosis_date">2025-07-22</field>
+            <field name="symptoms">Đau lưng âm ỉ, tê bì chân trái, hạn chế vận động cột sống</field>
+            <field name="notes">Đã chụp MRI cột sống thắt lưng, có thoát vị đĩa đệm L4-L5</field>
+        </record>
+        
+        <record id="medical_record_5" model="hospital.manager.medical.record">
+            <field name="record_code">HS005</field>
+            <field name="patient_id" ref="patient_5"/>
+            <field name="doctor_id" ref="doctor_nhi_1"/>
+            <field name="disease_id" ref="disease_cum"/>
+            <field name="diagnosis_date">2025-07-21</field>
+            <field name="symptoms">Sốt 37.8°C, ho, sổ mũi, quấy khóc</field>
+            <field name="notes">Bệnh nhi 7 tuổi, cần theo dõi nhiệt độ thường xuyên</field>
+        </record>
+        
+        <record id="medical_record_6" model="hospital.manager.medical.record">
+            <field name="record_code">HS006</field>
+            <field name="patient_id" ref="patient_6"/>
+            <field name="doctor_id" ref="doctor_nhi_2"/>
+            <field name="disease_id" ref="disease_hensuyen"/>
+            <field name="diagnosis_date">2025-07-20</field>
+            <field name="symptoms">Khó thở, thở khò khè, ho về đêm, tức ngực</field>
+            <field name="notes">Bệnh nhi 9 tuổi, có tiền sử hen suyễn từ nhỏ</field>
+        </record>
+        
+        <record id="medical_record_7" model="hospital.manager.medical.record">
+            <field name="record_code">HS007</field>
+            <field name="patient_id" ref="patient_7"/>
+            <field name="doctor_id" ref="doctor_phcn_1"/>
+            <field name="disease_id" ref="disease_thoaihoa"/>
+            <field name="diagnosis_date">2025-07-19</field>
+            <field name="symptoms">Đau lưng âm ỉ, tê bì chân trái, hạn chế vận động cột sống</field>
+            <field name="notes">Bệnh nhân 50 tuổi, cần vật lý trị liệu và tập luyện</field>
+        </record>
+        
+        <record id="medical_record_8" model="hospital.manager.medical.record">
+            <field name="record_code">HS008</field>
+            <field name="patient_id" ref="patient_8"/>
+            <field name="doctor_id" ref="doctor_phcn_2"/>
+            <field name="disease_id" ref="disease_thoaihoa"/>
+            <field name="diagnosis_date">2025-07-18</field>
+            <field name="symptoms">Đau lưng, hạn chế vận động, yếu cơ chân</field>
+            <field name="notes">Bệnh nhân sau tai nạn giao thông, cần phục hồi chức năng</field>
+        </record>
+
+        <!-- Demo Prescriptions - 8 prescriptions (1 per medical record) -->
+        <record id="prescription_1" model="hospital.manager.prescription">
+            <field name="prescription_code">DT001</field>
+            <field name="record_id" ref="medical_record_1"/>
+            <field name="medicine_id" ref="medicine_1"/>
+            <field name="quantity">20</field>
+            <field name="dosage">2 viên/lần x 3 lần/ngày</field>
+            <field name="duration">3 ngày</field>
+            <field name="note">Uống sau ăn, không uống khi đói</field>
+        </record>
+        
+        <record id="prescription_2" model="hospital.manager.prescription">
+            <field name="prescription_code">DT002</field>
+            <field name="record_id" ref="medical_record_2"/>
+            <field name="medicine_id" ref="medicine_2"/>
+            <field name="quantity">30</field>
+            <field name="dosage">1 viên/lần x 3 lần/ngày</field>
+            <field name="duration">7 ngày</field>
+            <field name="note">Uống trước ăn 1 giờ, uống đủ liều</field>
+        </record>
+        
+        <record id="prescription_3" model="hospital.manager.prescription">
+            <field name="prescription_code">DT003</field>
+            <field name="record_id" ref="medical_record_3"/>
+            <field name="medicine_id" ref="medicine_4"/>
+            <field name="quantity">14</field>
+            <field name="dosage">1 viên/lần x 1 lần/ngày</field>
+            <field name="duration">14 ngày</field>
+            <field name="note">Uống trước ăn sáng 30 phút</field>
+        </record>
+        
+        <record id="prescription_4" model="hospital.manager.prescription">
+            <field name="prescription_code">DT004</field>
+            <field name="record_id" ref="medical_record_4"/>
+            <field name="medicine_id" ref="medicine_3"/>
+            <field name="quantity">20</field>
+            <field name="dosage">1 viên/lần x 2 lần/ngày</field>
+            <field name="duration">10 ngày</field>
+            <field name="note">Uống sau ăn, không uống khi đói</field>
+        </record>
+        
+        <record id="prescription_5" model="hospital.manager.prescription">
+            <field name="prescription_code">DT005</field>
+            <field name="record_id" ref="medical_record_5"/>
+            <field name="medicine_id" ref="medicine_1"/>
+            <field name="quantity">15</field>
+            <field name="dosage">1 viên/lần x 3 lần/ngày</field>
+            <field name="duration">5 ngày</field>
+            <field name="note">Uống khi sốt trên 38°C, theo dõi nhiệt độ</field>
+        </record>
+        
+        <record id="prescription_6" model="hospital.manager.prescription">
+            <field name="prescription_code">DT006</field>
+            <field name="record_id" ref="medical_record_6"/>
+            <field name="medicine_id" ref="medicine_5"/>
+            <field name="quantity">2</field>
+            <field name="dosage">2 nhát/lần x 4 lần/ngày</field>
+            <field name="duration">30 ngày</field>
+            <field name="note">Xịt khi khó thở, lắc kỹ trước khi xịt</field>
+        </record>
+        
+        <record id="prescription_7" model="hospital.manager.prescription">
+            <field name="prescription_code">DT007</field>
+            <field name="record_id" ref="medical_record_7"/>
+            <field name="medicine_id" ref="medicine_3"/>
+            <field name="quantity">20</field>
+            <field name="dosage">1 viên/lần x 2 lần/ngày</field>
+            <field name="duration">10 ngày</field>
+            <field name="note">Uống sau ăn, kết hợp vật lý trị liệu</field>
+        </record>
+        
+        <record id="prescription_8" model="hospital.manager.prescription">
+            <field name="prescription_code">DT008</field>
+            <field name="record_id" ref="medical_record_8"/>
+            <field name="medicine_id" ref="medicine_3"/>
+            <field name="quantity">15</field>
+            <field name="dosage">1 viên/lần x 2 lần/ngày</field>
+            <field name="duration">7 ngày</field>
+            <field name="note">Uống sau ăn, kết hợp phục hồi chức năng</field>
+        </record>
+
+        <!-- Demo Invoices - 8 invoices (1 per medical record) -->
+        <record id="invoice_1" model="hospital.manager.invoice">
+            <field name="invoice_code">HD001</field>
+            <field name="patient_id" ref="patient_1"/>
+            <field name="medical_record_id" ref="medical_record_1"/>
+            <field name="amount">150000.0</field>
+            <field name="payment_status">paid</field>
+        </record>
+        
+        <record id="invoice_2" model="hospital.manager.invoice">
+            <field name="invoice_code">HD002</field>
+            <field name="patient_id" ref="patient_2"/>
+            <field name="medical_record_id" ref="medical_record_2"/>
+            <field name="amount">250000.0</field>
+            <field name="payment_status">paid</field>
+        </record>
+        
+        <record id="invoice_3" model="hospital.manager.invoice">
+            <field name="invoice_code">HD003</field>
+            <field name="patient_id" ref="patient_3"/>
+            <field name="medical_record_id" ref="medical_record_3"/>
+            <field name="amount">180000.0</field>
+            <field name="payment_status">unpaid</field>
+        </record>
+        
+        <record id="invoice_4" model="hospital.manager.invoice">
+            <field name="invoice_code">HD004</field>
+            <field name="patient_id" ref="patient_4"/>
+            <field name="medical_record_id" ref="medical_record_4"/>
+            <field name="amount">300000.0</field>
+            <field name="payment_status">paid</field>
+        </record>
+        
+        <record id="invoice_5" model="hospital.manager.invoice">
+            <field name="invoice_code">HD005</field>
+            <field name="patient_id" ref="patient_5"/>
+            <field name="medical_record_id" ref="medical_record_5"/>
+            <field name="amount">120000.0</field>
+            <field name="payment_status">paid</field>
+        </record>
+        
+        <record id="invoice_6" model="hospital.manager.invoice">
+            <field name="invoice_code">HD006</field>
+            <field name="patient_id" ref="patient_6"/>
+            <field name="medical_record_id" ref="medical_record_6"/>
+            <field name="amount">200000.0</field>
+            <field name="payment_status">unpaid</field>
+        </record>
+        
+        <record id="invoice_7" model="hospital.manager.invoice">
+            <field name="invoice_code">HD007</field>
+            <field name="patient_id" ref="patient_7"/>
+            <field name="medical_record_id" ref="medical_record_7"/>
+            <field name="amount">280000.0</field>
+            <field name="payment_status">paid</field>
+        </record>
+        
+        <record id="invoice_8" model="hospital.manager.invoice">
+            <field name="invoice_code">HD008</field>
+            <field name="patient_id" ref="patient_8"/>
+            <field name="medical_record_id" ref="medical_record_8"/>
+            <field name="amount">320000.0</field>
+            <field name="payment_status">unpaid</field>
+        </record>
+
+        <!-- Demo Medical Staff - Nhân viên y tế -->
+        <record id="medical_staff_1" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT001</field>
+            <field name="name">Nguyễn Thị Hương</field>
+            <field name="position">Điều dưỡng trưởng</field>
+            <field name="department" ref="department_noi"/>
+            <field name="phone">0901111222</field>
+            <field name="email">nguyenthiuong@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="medical_staff_2" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT002</field>
+            <field name="name">Trần Văn Long</field>
+            <field name="position">Điều dưỡng</field>
+            <field name="department" ref="department_noi"/>
+            <field name="phone">0902222333</field>
+            <field name="email">tranvanlong@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="medical_staff_3" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT003</field>
+            <field name="name">Lê Thị Mai</field>
+            <field name="position">Điều dưỡng</field>
+            <field name="department" ref="department_ngoai"/>
+            <field name="phone">0903333444</field>
+            <field name="email">lethimai@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="medical_staff_4" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT004</field>
+            <field name="name">Phạm Văn Tú</field>
+            <field name="position">Kỹ thuật viên</field>
+            <field name="department" ref="department_ngoai"/>
+            <field name="phone">0904444555</field>
+            <field name="email">phamvantu@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="medical_staff_5" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT005</field>
+            <field name="name">Hoàng Thị Lan</field>
+            <field name="position">Điều dưỡng nhi</field>
+            <field name="department" ref="department_nhi"/>
+            <field name="phone">0905555666</field>
+            <field name="email">hoangthilan@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="medical_staff_6" model="hospital.manager.medical.staff">
+            <field name="staff_code">NVYT006</field>
+            <field name="name">Vũ Văn Nam</field>
+            <field name="position">Kỹ thuật viên vật lý trị liệu</field>
+            <field name="department" ref="department_phcn"/>
+            <field name="phone">0906666777</field>
+            <field name="email">vuvannam@hospital.com</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Demo Appointments - Lịch khám -->
+        <record id="appointment_1" model="hospital.manager.appointment">
+            <field name="appointment_code">LK001</field>
+            <field name="patient_id" ref="patient_1"/>
+            <field name="doctor_id" ref="doctor_noi_1"/>
+            <field name="date">2025-07-26</field>
+            <field name="time">08:00</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Khám định kỳ, kiểm tra huyết áp</field>
+        </record>
+        
+        <record id="appointment_2" model="hospital.manager.appointment">
+            <field name="appointment_code">LK002</field>
+            <field name="patient_id" ref="patient_2"/>
+            <field name="doctor_id" ref="doctor_noi_2"/>
+            <field name="date">2025-07-26</field>
+            <field name="time">09:00</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Tái khám tim mạch</field>
+        </record>
+        
+        <record id="appointment_3" model="hospital.manager.appointment">
+            <field name="appointment_code">LK003</field>
+            <field name="patient_id" ref="patient_3"/>
+            <field name="doctor_id" ref="doctor_ngoai_1"/>
+            <field name="date">2025-07-26</field>
+            <field name="time">10:00</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Khám dạ dày, có thể cần nội soi</field>
+        </record>
+        
+        <record id="appointment_4" model="hospital.manager.appointment">
+            <field name="appointment_code">LK004</field>
+            <field name="patient_id" ref="patient_4"/>
+            <field name="doctor_id" ref="doctor_ngoai_2"/>
+            <field name="date">2025-07-26</field>
+            <field name="time">14:00</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Tái khám sau phẫu thuật</field>
+        </record>
+        
+        <record id="appointment_5" model="hospital.manager.appointment">
+            <field name="appointment_code">LK005</field>
+            <field name="patient_id" ref="patient_5"/>
+            <field name="doctor_id" ref="doctor_nhi_1"/>
+            <field name="date">2025-07-27</field>
+            <field name="time">08:30</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Khám nhi, kiểm tra sức khỏe</field>
+        </record>
+        
+        <record id="appointment_6" model="hospital.manager.appointment">
+            <field name="appointment_code">LK006</field>
+            <field name="patient_id" ref="patient_6"/>
+            <field name="doctor_id" ref="doctor_nhi_2"/>
+            <field name="date">2025-07-27</field>
+            <field name="time">09:30</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Tái khám hen suyễn</field>
+        </record>
+        
+        <record id="appointment_7" model="hospital.manager.appointment">
+            <field name="appointment_code">LK007</field>
+            <field name="patient_id" ref="patient_7"/>
+            <field name="doctor_id" ref="doctor_phcn_1"/>
+            <field name="date">2025-07-27</field>
+            <field name="time">10:30</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Vật lý trị liệu cột sống</field>
+        </record>
+        
+        <record id="appointment_8" model="hospital.manager.appointment">
+            <field name="appointment_code">LK008</field>
+            <field name="patient_id" ref="patient_8"/>
+            <field name="doctor_id" ref="doctor_phcn_2"/>
+            <field name="date">2025-07-27</field>
+            <field name="time">14:30</field>
+            <field name="status">scheduled</field>
+            <field name="notes">Phục hồi chức năng sau tai nạn</field>
+        </record>
+
+        <!-- Demo Medicine Stock - Kho thuốc -->
+        <record id="medicine_stock_1" model="hospital.manager.stock">
+            <field name="medicine_id" ref="medicine_1"/>
+            <field name="quantity">1000</field>
+            <field name="location">Kệ A1 - Tầng 1</field>
+        </record>
+        
+        <record id="medicine_stock_2" model="hospital.manager.stock">
+            <field name="medicine_id" ref="medicine_2"/>
+            <field name="quantity">500</field>
+            <field name="location">Kệ A2 - Tầng 1</field>
+        </record>
+        
+        <record id="medicine_stock_3" model="hospital.manager.stock">
+            <field name="medicine_id" ref="medicine_3"/>
+            <field name="quantity">800</field>
+            <field name="location">Kệ A3 - Tầng 1</field>
+        </record>
+        
+        <record id="medicine_stock_4" model="hospital.manager.stock">
+            <field name="medicine_id" ref="medicine_4"/>
+            <field name="quantity">300</field>
+            <field name="location">Kệ B1 - Tầng 1</field>
+        </record>
+        
+        <record id="medicine_stock_5" model="hospital.manager.stock">
+            <field name="medicine_id" ref="medicine_5"/>
+            <field name="quantity">200</field>
+            <field name="location">Tủ lạnh - Tầng 1</field>
+        </record>
+    </data>
+</odoo> 

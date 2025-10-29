@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_appointment_list" model="ir.ui.view">
+        <field name="name">hospital.manager.appointment.list</field>
+        <field name="model">hospital.manager.appointment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="appointment_code"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="date"/>
+                <field name="time"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_appointment_form" model="ir.ui.view">
+        <field name="name">hospital.manager.appointment.form</field>
+        <field name="model">hospital.manager.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="appointment_code"/>
+                        <field name="patient_id"/>
+                        <field name="doctor_id"/>
+                        <field name="date"/>
+                        <field name="time"/>
+                        <field name="status"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_appointment_search" model="ir.ui.view">
+        <field name="name">hospital.manager.appointment.search</field>
+        <field name="model">hospital.manager.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="appointment_code"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="status"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

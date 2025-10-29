@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_invoice_list" model="ir.ui.view">
+        <field name="name">hospital.manager.invoice.list</field>
+        <field name="model">hospital.manager.invoice</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="invoice_code"/>
+                <field name="patient_id"/>
+                <field name="medical_record_id"/>
+                <field name="amount"/>
+                <field name="payment_status"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_invoice_form" model="ir.ui.view">
+        <field name="name">hospital.manager.invoice.form</field>
+        <field name="model">hospital.manager.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="invoice_code"/>
+                        <field name="patient_id"/>
+                        <field name="medical_record_id"/>
+                        <field name="amount"/>
+                        <field name="payment_status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_invoice_search" model="ir.ui.view">
+        <field name="name">hospital.manager.invoice.search</field>
+        <field name="model">hospital.manager.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="invoice_code"/>
+                <field name="patient_id"/>
+                <field name="payment_status"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_report_visit_form" model="ir.ui.view">
+        <field name="name">hospital.manager.report.visit.form</field>
+        <field name="model">hospital.manager.report.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h2>Báo cáo lượt khám bệnh</h2>
+                    <p>Chức năng đang phát triển.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_report_medicine_form" model="ir.ui.view">
+        <field name="name">hospital.manager.report.medicine.form</field>
+        <field name="model">hospital.manager.report.medicine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h2>Báo cáo sử dụng thuốc</h2>
+                    <p>Chức năng đang phát triển.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_report_revenue_form" model="ir.ui.view">
+        <field name="name">hospital.manager.report.revenue.form</field>
+        <field name="model">hospital.manager.report.revenue</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h2>Báo cáo doanh thu theo hóa đơn</h2>
+                    <p>Chức năng đang phát triển.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo> 

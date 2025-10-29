@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_medicine_stock_list" model="ir.ui.view">
+        <field name="name">hospital.manager.stock.list</field>
+        <field name="model">hospital.manager.stock</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="medicine_id"/>
+                <field name="quantity"/>
+                <field name="location"/>
+                <field name="last_update"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_medicine_stock_form" model="ir.ui.view">
+        <field name="name">hospital.manager.stock.form</field>
+        <field name="model">hospital.manager.stock</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="medicine_id"/>
+                        <field name="quantity"/>
+                        <field name="location"/>
+                        <field name="last_update"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_medicine_stock_search" model="ir.ui.view">
+        <field name="name">hospital.manager.stock.search</field>
+        <field name="model">hospital.manager.stock</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="medicine_id"/>
+                <field name="location"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

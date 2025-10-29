@@ -1,0 +1,116 @@
+<odoo>
+    <data>
+        <record id="action_doctor" model="ir.actions.act_window">
+            <field name="name">Bác sĩ</field>
+            <field name="res_model">hospital.manager.doctor</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_patient" model="ir.actions.act_window">
+            <field name="name">Bệnh nhân</field>
+            <field name="res_model">hospital.manager.patient</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_medicine" model="ir.actions.act_window">
+            <field name="name">Thuốc</field>
+            <field name="res_model">hospital.manager.medicine</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_disease" model="ir.actions.act_window">
+            <field name="name">Loại bệnh</field>
+            <field name="res_model">hospital.manager.disease</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_medical_record" model="ir.actions.act_window">
+            <field name="name">Hồ sơ khám bệnh</field>
+            <field name="res_model">hospital.manager.medical.record</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_prescription" model="ir.actions.act_window">
+            <field name="name">Đơn thuốc</field>
+            <field name="res_model">hospital.manager.prescription</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_department" model="ir.actions.act_window">
+            <field name="name">Phòng ban</field>
+            <field name="res_model">hospital.manager.department</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_invoice" model="ir.actions.act_window">
+            <field name="name">Hóa đơn thanh toán</field>
+            <field name="res_model">hospital.manager.invoice</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_medical_staff" model="ir.actions.act_window">
+            <field name="name">Nhân viên y tế</field>
+            <field name="res_model">hospital.manager.medical.staff</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_appointment" model="ir.actions.act_window">
+            <field name="name">Lịch khám</field>
+            <field name="res_model">hospital.manager.appointment</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_stock" model="ir.actions.act_window">
+            <field name="name">Kho thuốc</field>
+            <field name="res_model">hospital.manager.stock</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="action_report_visit_stats" model="ir.actions.act_window">
+            <field name="name">Thống kê lượt khám bệnh</field>
+            <field name="res_model">hospital.manager.report.visit.stats</field>
+            <field name="view_mode">form</field>
+        </record>
+        <record id="action_report_medicine_usage" model="ir.actions.act_window">
+            <field name="name">Thống kê sử dụng thuốc</field>
+            <field name="res_model">hospital.manager.report.medicine.usage</field>
+            <field name="view_mode">form</field>
+        </record>
+        <record id="action_report_invoice_stats" model="ir.actions.act_window">
+            <field name="name">Thống kê doanh thu theo hóa đơn</field>
+            <field name="res_model">hospital.manager.report.invoice.stats</field>
+            <field name="view_mode">form</field>
+        </record>
+        <record id="action_import_wizard" model="ir.actions.act_window">
+            <field name="name">Import Excel</field>
+            <field name="res_model">hospital.manager.import.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Root menu -->
+        <menuitem id="menu_hospital_root" name="Hospital Manager" sequence="1"/>
+
+        <!-- Quản lý nhân sự -->
+        <menuitem id="menu_hr" name="🩺 Quản lý nhân sự" parent="menu_hospital_root" sequence="10"/>
+        <menuitem id="menu_doctor" name="Bác sĩ" parent="menu_hr" action="action_doctor" sequence="11"/>
+        <menuitem id="menu_medical_staff" name="Nhân viên y tế" parent="menu_hr" action="action_medical_staff" sequence="12"/>
+        <menuitem id="menu_department" name="Phòng ban" parent="menu_hr" action="action_department" sequence="13"/>
+
+        <!-- Quản lý bệnh nhân -->
+        <menuitem id="menu_patient_mgmt" name="🩹 Quản lý bệnh nhân" parent="menu_hospital_root" sequence="20"/>
+        <menuitem id="menu_patient" name="Bệnh nhân" parent="menu_patient_mgmt" action="action_patient" sequence="21"/>
+        <menuitem id="menu_medical_record" name="Hồ sơ khám bệnh" parent="menu_patient_mgmt" action="action_medical_record" sequence="22"/>
+        <menuitem id="menu_appointment" name="Lịch khám" parent="menu_patient_mgmt" action="action_appointment" sequence="23"/>
+        <menuitem id="menu_disease" name="Loại bệnh" parent="menu_patient_mgmt" action="action_disease" sequence="24"/>
+
+        <!-- Đơn thuốc & Kho thuốc -->
+        <menuitem id="menu_pharmacy" name="🩻 Đơn thuốc &amp; Kho thuốc" parent="menu_hospital_root" sequence="30"/>
+        <menuitem id="menu_prescription" name="Đơn thuốc" parent="menu_pharmacy" action="action_prescription" sequence="31"/>
+        <menuitem id="menu_medicine" name="Thuốc" parent="menu_pharmacy" action="action_medicine" sequence="32"/>
+        <menuitem id="menu_stock" name="Kho thuốc" parent="menu_pharmacy" action="action_stock" sequence="33"/>
+
+        <!-- Tài chính -->
+        <menuitem id="menu_finance" name="💰 Tài chính" parent="menu_hospital_root" sequence="40"/>
+        <menuitem id="menu_invoice" name="Hóa đơn thanh toán" parent="menu_finance" action="action_invoice" sequence="41"/>
+
+        <!-- Báo cáo -->
+        <menuitem id="menu_report" name="📈 Báo cáo" parent="menu_hospital_root" sequence="50"/>
+        <menuitem id="menu_report_visit" name="Thống kê lượt khám bệnh" parent="menu_report" action="action_report_visit_stats" sequence="51"/>
+        <menuitem id="menu_report_medicine" name="Thống kê sử dụng thuốc" parent="menu_report" action="action_report_medicine_usage" sequence="52"/>
+        <menuitem id="menu_report_revenue" name="Thống kê doanh thu theo hóa đơn" parent="menu_report" action="action_report_invoice_stats" sequence="53"/>
+
+        <!-- Công cụ -->
+        <menuitem id="menu_tools" name="🛠️ Công cụ" parent="menu_hospital_root" sequence="60"/>
+        <menuitem id="menu_import" name="Import Excel" parent="menu_tools" action="action_import_wizard" sequence="61"/>
+    </data>
+</odoo> 

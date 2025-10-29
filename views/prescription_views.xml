@@ -1,0 +1,46 @@
+<odoo>
+    <record id="view_prescription_list" model="ir.ui.view">
+        <field name="name">hospital.manager.prescription.list</field>
+        <field name="model">hospital.manager.prescription</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="prescription_code"/>
+                <field name="record_id"/>
+                <field name="medicine_id"/>
+                <field name="quantity"/>
+                <field name="dosage"/>
+                <field name="duration"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_prescription_form" model="ir.ui.view">
+        <field name="name">hospital.manager.prescription.form</field>
+        <field name="model">hospital.manager.prescription</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="prescription_code"/>
+                        <field name="record_id"/>
+                        <field name="medicine_id"/>
+                        <field name="quantity"/>
+                        <field name="dosage"/>
+                        <field name="duration"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_prescription_search" model="ir.ui.view">
+        <field name="name">hospital.manager.prescription.search</field>
+        <field name="model">hospital.manager.prescription</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="prescription_code"/>
+                <field name="record_id"/>
+                <field name="medicine_id"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

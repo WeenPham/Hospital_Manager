@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_disease_list" model="ir.ui.view">
+        <field name="name">hospital.manager.disease.list</field>
+        <field name="model">hospital.manager.disease</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="symptoms"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_disease_form" model="ir.ui.view">
+        <field name="name">hospital.manager.disease.form</field>
+        <field name="model">hospital.manager.disease</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="symptoms"/>
+                        <field name="description"/>
+                        <field name="treatment_guidelines"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_disease_search" model="ir.ui.view">
+        <field name="name">hospital.manager.disease.search</field>
+        <field name="model">hospital.manager.disease</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="symptoms"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

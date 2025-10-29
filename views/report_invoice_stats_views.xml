@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_report_invoice_stats_form" model="ir.ui.view">
+        <field name="name">hospital.manager.report.invoice.stats.form</field>
+        <field name="model">hospital.manager.report.invoice.stats</field>
+        <field name="arch" type="xml">
+            <form string="Thống kê doanh thu theo hóa đơn">
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="payment_status"/>
+                        <field name="doctor_id"/>
+                    </group>
+                    <group>
+                        <field name="total_amount" readonly="1"/>
+                        <field name="invoice_count" readonly="1"/>
+                        <field name="avg_invoice_value" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo> 

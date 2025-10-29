@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_medical_staff_list" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.staff.list</field>
+        <field name="model">hospital.manager.medical.staff</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="staff_code"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="department"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_medical_staff_form" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.staff.form</field>
+        <field name="model">hospital.manager.medical.staff</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="staff_code"/>
+                        <field name="name"/>
+                        <field name="position"/>
+                        <field name="department"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_medical_staff_search" model="ir.ui.view">
+        <field name="name">hospital.manager.medical.staff.search</field>
+        <field name="model">hospital.manager.medical.staff</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="staff_code"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="department"/>
+            </search>
+        </field>
+    </record>
+</odoo> 

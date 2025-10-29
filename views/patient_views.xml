@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_patient_list" model="ir.ui.view">
+        <field name="name">hospital.manager.patient.list</field>
+        <field name="model">hospital.manager.patient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="patient_code"/>
+                <field name="name"/>
+                <field name="dob"/>
+                <field name="gender"/>
+                <field name="phone"/>
+                <field name="address"/>
+                <field name="doctor_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">hospital.manager.patient.form</field>
+        <field name="model">hospital.manager.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="patient_code"/>
+                        <field name="name"/>
+                        <field name="dob"/>
+                        <field name="gender"/>
+                        <field name="phone"/>
+                        <field name="address"/>
+                        <field name="doctor_id"/>
+                    </group>
+                    <group>
+                        <field name="medical_history"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_patient_search" model="ir.ui.view">
+        <field name="name">hospital.manager.patient.search</field>
+        <field name="model">hospital.manager.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_code"/>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="doctor_id"/>
+            </search>
+        </field>
+    </record>
+</odoo> 
